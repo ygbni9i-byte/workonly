@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Successful Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for test analytics graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+
+    <!-- Ambient Ambient effects -->
+    <div class="bg-ambient"></div>
+
+    <!-- FIXED HEADER -->
+    <header class="main-header">
+        <div class="logo-area">
+            <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" onclick="switchTab('home')" style="cursor:pointer;">
+                <circle cx="25" cy="25" r="23" stroke="#4f46e5" stroke-width="3"/>
+                <path d="M16 28L25 15L34 28" stroke="#06b6d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="logo-text" onclick="switchTab('home')" style="cursor:pointer;">Successful Academy<span class="logo-tag">PORTAL</span></span>
+        </div>
+        
+        <!-- Navigation Links -->
+        <nav class="main-nav">
+            <a href="#" id="tab-nav-home" class="active" onclick="switchTab('home')">Dashboard</a>
+            <a href="#" id="tab-nav-notes" onclick="switchTab('notes')">Study Notes</a>
+            <a href="#" id="tab-nav-tests" onclick="switchTab('tests')">Mock Tests</a>
+            <a href="#" id="tab-nav-analytics" onclick="switchTab('analytics')">Analytics</a>
+            <a href="#" id="tab-nav-admin" style="display:none;" onclick="switchTab('admin')">Admin Panel</a>
+        </nav>
+
+        <!-- Dropdown trigger -->
+        <div class="header-actions">
+            <div class="user-menu-container">
+                <div class="user-profile-btn" onclick="toggleDropdown()">
+                    <div class="user-avatar" id="avatarLetter">S</div>
+                    <div class="user-details-nav">
+                        <span class="user-name-nav" id="navName">Student</span>
+                        <span class="user-role-badge free" id="navBadge">Free</span>
+                    </div>
+                </div>
+                <!-- Profile dropdown menu -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-header">
+                        <div class="name" id="dropdownName">Loading Name...</div>
+                        <div class="email" id="dropdownEmail">Loading Email...</div>
+                    </div>
+                    <div class="dropdown-menu-list">
+                        <div class="dropdown-menu-item" onclick="switchTab('home'); toggleDropdown();">🏠 Dashboard Home</div>
+                        <div class="dropdown-menu-item" onclick="switchTab('analytics'); toggleDropdown();">📈 My Performance</div>
+                        <div class="dropdown-menu-item" id="dropdownUpgradeBtn" onclick="openPaymentModal(); toggleDropdown();" style="color:var(--accent-warning); font-weight:600;">💎 Upgrade to Premium</div>
+                        <div class="dropdown-menu-item logout" onclick="logout()">🚪 Sign Out</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SPA DASHBOARD WRAPPER -->
+    <div class="dashboard-wrapper">
+        <main class="dashboard-main">
+
+            <!-- ============================================
+                 TAB: HOME / DASHBOARD OVERVIEW
+                 ============================================ -->
+            <div id="tab-home" class="tab-content active">
+                <div class="welcome-widget">
+                    <div class="welcome-tag">Student Area</div>
+                    <h1>Welcome Back, <span id="welcomeName">Student</span>!</h1>
+                    <p>Track your studies, review notes, and complete timerless practice tests to strengthen your knowledge base.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Statistics Panel -->
+                    <div class="dashboard-panel-card">
+                        <h2 class="panel-title">📊 Learning Highlights</h2>
+                        <div class="analytics-summary-grid" style="margin-bottom:0;">
+                            <div class="analytics-card">
+                                <div class="analytics-icon">📚</div>
+                                <div class="analytics-data">
+                                    <span class="val" id="statsNotesCount">0</span>
+                                    <span class="lbl">Notes Available</span>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-icon">📝</div>
+                                <div class="analytics-data">
+                                    <span class="val" id="statsTestsCount">0</span>
+                                    <span class="lbl">Mock Tests</span>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-icon">✔️</div>
+                                <div class="analytics-data">
+                                    <span class="val" id="statsCompletedCount">0</span>
+                                    <span class="lbl">Tests Completed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscription Upgrade Panel -->
+                    <div class="dashboard-panel-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <h2 class="panel-title">🛡️ Membership</h2>
+                        <div class="subscription-status-card" id="subscriptionCard">
+                            <div class="sub-header">
+                                <span class="sub-title">Current Plan</span>
+                                <span class="sub-badge" id="subCardBadge">Free Tier</span>
+                            </div>
+                            <div class="sub-price" id="subCardPrice">$0<span>/lifetime</span></div>
+                            <ul class="sub-benefits">
+                                <li>Access to all free mock tests</li>
+                                <li>Access to basic notes</li>
+                                <li id="subLockedBenefit" style="color:var(--text-muted); text-decoration:line-through; font-style:italic;">Paid notes & Premium tests</li>
+                            </ul>
+                            <button class="btn-primary" id="subCardBtn" style="margin-top:15px;" onclick="openPaymentModal()">Upgrade to Premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 TAB: STUDY NOTES
+                 ============================================ -->
+            <div id="tab-notes" class="tab-content">
+                <div class="notes-header">
+                    <div>
+                        <h1 style="font-size:2rem; font-weight:800; margin-bottom:5px;">Study Notes</h1>
+                        <p style="color:var(--text-secondary);">Access curated materials, books and notes shared by your teachers.</p>
+                    </div>
+                </div>
+                
+                <div class="notes-search-bar">
+                    <input type="text" id="notesSearchInput" onkeyup="filterNotes()" placeholder="Search notes by title or subject...">
+                </div>
+
+                <div class="notes-grid" id="notesGrid">
+                    <!-- Dynamic Notes Card Injection -->
+                    <div class="empty-box-light"><p>Loading notes...</p></div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 TAB: MOCK TESTS
+                 ============================================ -->
+            <div id="tab-tests" class="tab-content">
+                <!-- Test Cards Grid Screen -->
+                <div id="testListScreen">
+                    <h1 style="font-size:2rem; font-weight:800; margin-bottom:5px;">Mock Tests</h1>
+                    <p style="color:var(--text-secondary); margin-bottom:30px;">Practice dynamic multiple choice questions. No ticking timer pressure.</p>
+                    
+                    <div class="tests-grid" id="testsGrid">
+                        <!-- Dynamic Mock Test Card Injection -->
+                        <div class="empty-box-light"><p>Loading mock tests...</p></div>
+                    </div>
+                </div>
+
+                <!-- Active Test Portal Screen -->
+                <div id="testActiveScreen" style="display:none;">
+                    <div class="test-active-container">
+                        <div class="test-active-header">
+                            <div>
+                                <span class="test-active-title" id="activeTestTitle">General Mock Test</span>
+                                <div class="test-progress-bar-container">
+                                    <div class="test-progress-bar" id="activeTestProgress"></div>
+                                </div>
+                            </div>
+                            <span class="test-progress-info" id="activeTestProgressText">Question 1 of 10</span>
+                        </div>
+
+                        <!-- Active Question Display Area -->
+                        <div class="test-question-box">
+                            <p class="question-text" id="activeQuestionText">Loading question...</p>
+                            <div class="options-list" id="activeOptionsList">
+                                <!-- Dynamic Option Injection -->
+                            </div>
+                        </div>
+
+                        <div class="test-controls">
+                            <button class="btn-secondary" id="testPrevBtn" onclick="prevQuestion()">Previous</button>
+                            <button class="btn-primary" id="testNextBtn" onclick="nextQuestion()">Next</button>
+                            <button class="btn-primary" id="testSubmitBtn" style="display:none; background:var(--accent);" onclick="submitMockTest()">Submit Test</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Complete Results Screen -->
+                <div id="testResultsScreen" style="display:none;">
+                    <div class="test-active-container" style="text-align:center;">
+                        <span style="font-size:3rem;">🎉</span>
+                        <h1 style="font-size:2rem; font-weight:800; margin-top:10px; margin-bottom:5px;">Test Completed!</h1>
+                        <p style="color:var(--text-secondary); margin-bottom:30px;" id="resultTestTitle">Mock Test Result</p>
+
+                        <div class="result-score-circle">
+                            <span class="score" id="resultScore">80%</span>
+                            <span class="label">Your Score</span>
+                        </div>
+
+                        <div class="result-metrics">
+                            <div class="metric-box">
+                                <div class="val" id="resultTotalQuestions">10</div>
+                                <div class="lbl">Total Questions</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="val" id="resultCorrectAnswers" style="color:var(--accent);">8</div>
+                                <div class="lbl">Correct Answers</div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" onclick="closeTestPortal()">Back to Test Library</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 TAB: TEST ANALYTICS
+                 ============================================ -->
+            <div id="tab-analytics" class="tab-content">
+                <h1 style="font-size:2rem; font-weight:800; margin-bottom:5px;">Test Analytics</h1>
+                <p style="color:var(--text-secondary); margin-bottom:30px;">Detailed metrics on your historical mock tests performance.</p>
+
+                <!-- Statistics Metrics Grid -->
+                <div class="analytics-summary-grid">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">📊</div>
+                        <div class="analytics-data">
+                            <span class="val" id="analyticsTotalTaken">0</span>
+                            <span class="lbl">Total Mock Tests Taken</span>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">🎯</div>
+                        <div class="analytics-data">
+                            <span class="val" id="analyticsAvgScore">0%</span>
+                            <span class="lbl">Average Performance Score</span>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">⚡</div>
+                        <div class="analytics-data">
+                            <span class="val" id="analyticsBestScore">0%</span>
+                            <span class="lbl">Highest Mock Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphical Progress Chart -->
+                <div class="chart-section">
+                    <h3 style="margin-bottom:15px; font-weight:700;">📈 Performance Score Chart</h3>
+                    <div style="width: 100%; height: calc(100% - 40px); position: relative;">
+                        <canvas id="scoreHistoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Test Attempt History Logs -->
+                <div class="history-section">
+                    <h3 style="margin-bottom:20px; font-weight:700;">📋 Past Attempt Logs</h3>
+                    <div class="history-table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Mock Test Name</th>
+                                    <th>Score Ratio</th>
+                                    <th>Score Percentage</th>
+                                    <th>Date Completed</th>
+                                    <th>Grade Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analyticsHistoryBody">
+                                <tr>
+                                    <td colspan="5" style="text-align:center; color:var(--text-muted);">No mock test logs logged yet. Complete a test to start tracking!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 TAB: ADMIN PANEL (Teacher Console)
+                 ============================================ -->
+            <div id="tab-admin" class="tab-content">
+                <h1 style="font-size:2rem; font-weight:800; margin-bottom:5px;">Admin Control Center</h1>
+                <p style="color:var(--text-secondary); margin-bottom:30px;">Upload study notes and add mock test question sheets for students.</p>
+
+                <div class="admin-grid">
+                    <!-- Form: Upload Note -->
+                    <div class="admin-form-card">
+                        <h2 class="panel-title" style="margin-bottom:25px;">📚 Publish Study Note</h2>
+                        
+                        <div class="form-group">
+                            <label for="adminNoteTitle">Note Title</label>
+                            <input type="text" id="adminNoteTitle" placeholder="e.g. Introduction to HTML5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminNoteSubject">Subject / Category</label>
+                            <input type="text" id="adminNoteSubject" placeholder="e.g. Web Development">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminNoteContent">Note Body Content</label>
+                            <textarea id="adminNoteContent" class="admin-input" placeholder="Type or paste the lecture details here..."></textarea>
+                        </div>
+
+                        <!-- Paid Note Toggle Switch -->
+                        <div class="switch-group">
+                            <span class="switch-label">Restrict access to Premium students</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="adminNoteIsPaid">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary" onclick="adminPublishNote()" style="width:100%;">Publish Note</button>
+                    </div>
+
+                    <!-- Form: Create Mock Test -->
+                    <div class="admin-form-card">
+                        <h2 class="panel-title" style="margin-bottom:25px;">📝 Add Mock Test Question</h2>
+                        
+                        <div class="form-group">
+                            <label for="adminTestName">Select Test Category / Group</label>
+                            <input type="text" id="adminTestName" placeholder="e.g. General Javascript quiz">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminTestQuestion">Question Text</label>
+                            <input type="text" id="adminTestQuestion" placeholder="e.g. What does CPU stand for?">
+                        </div>
+
+                        <!-- Options Inputs -->
+                        <div class="admin-options-container">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="adminOptionA">Option A</label>
+                                <input type="text" id="adminOptionA" placeholder="Option A text">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="adminOptionB">Option B</label>
+                                <input type="text" id="adminOptionB" placeholder="Option B text">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="adminOptionC">Option C</label>
+                                <input type="text" id="adminOptionC" placeholder="Option C text">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="adminOptionD">Option D</label>
+                                <input type="text" id="adminOptionD" placeholder="Option D text">
+                            </div>
+                        </div>
+
+                        <!-- Correct Option selector -->
+                        <div class="form-group">
+                            <label for="adminCorrectOption">Correct Answer Option Letter</label>
+                            <input type="text" id="adminCorrectOption" placeholder="Type A, B, C or D" maxlength="1" style="text-transform:uppercase;">
+                        </div>
+
+                        <!-- Paid Test Toggle Switch -->
+                        <div class="switch-group">
+                            <span class="switch-label">Restrict access to Premium students</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="adminTestIsPaid">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary" onclick="adminPublishQuestion()" style="width:100%;">Add Question to Test</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- PERSISTENT FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-copyright" style="border-top:none; padding-top:0;">
+            &copy; 2026 Successful Academy Portal. Built with Firebase and Vercel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- SIMULATED BILLING / UPGRADE MODAL -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-card">
+            <h2 style="font-weight:800; font-size:1.5rem; color:white; margin-bottom:5px;">Go Premium</h2>
+            <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:25px;">Unlock all premium mock exams and deep-dive notes instantly.</p>
+
+            <div class="card-visual">
+                <div class="card-top">
+                    <div class="card-chip"></div>
+                    <div class="card-brand">VISA</div>
+                </div>
+                <div class="card-number" id="visualCardNumber">•••• •••• •••• ••••</div>
+                <div class="card-bottom">
+                    <div class="card-holder">
+                        Card Holder
+                        <div class="name-val" id="visualCardName">STUDENT NAME</div>
+                    </div>
+                    <div class="card-expiry">
+                        Expires
+                        <div class="exp-val" id="visualCardExpiry">MM/YY</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fake Billing Fields -->
+            <div class="form-group">
+                <label for="payCardName">Cardholder Name</label>
+                <input type="text" id="payCardName" placeholder="John Doe" onkeyup="updateVisualCard('name')" required>
+            </div>
+            <div class="form-group">
+                <label for="payCardNumber">Card Number</label>
+                <input type="text" id="payCardNumber" placeholder="4111 2222 3333 4444" maxlength="19" onkeyup="updateVisualCard('number')" required>
+            </div>
+            <div class="admin-options-container" style="margin-bottom: 20px;">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="payCardExpiry">Expiration Date</label>
+                    <input type="text" id="payCardExpiry" placeholder="MM/YY" maxlength="5" onkeyup="updateVisualCard('expiry')" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="payCardCvv">CVV Code</label>
+                    <input type="password" id="payCardCvv" placeholder="•••" maxlength="3" required>
+                </div>
+            </div>
+
+            <button class="form-submit-btn" id="paySubmitBtn" onclick="simulatePaymentUpgrade()">Pay & Upgrade ($9.99)</button>
+            <button class="btn-secondary" style="width:100%; margin-top:10px;" onclick="closePaymentModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- NOTE VIEWER MODAL popup -->
+    <div class="note-viewer-modal" id="noteViewerModal">
+        <div class="note-viewer-content">
+            <button class="close-modal" onclick="closeNoteViewerModal()">&times;</button>
+            <div class="note-view-title" id="noteViewTitle">Note Title</div>
+            <div class="note-view-meta" id="noteViewMeta">Subject</div>
+            <div class="note-view-body" id="noteViewBody">
+                Note content loaded dynamically here...
+            </div>
+            <button class="btn-secondary" style="margin-top:30px; width:100%;" onclick="closeNoteViewerModal()">Close Note</button>
+        </div>
+    </div>
+
+    <!-- APP CONTROLLER LINK -->
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>

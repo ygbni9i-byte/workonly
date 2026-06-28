@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Successful Academy - Premium educational portal offering mock tests, curated notes, and performance analytics.">
+    <title>Successful Academy | Interactive Educational Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js CDN for 3D Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Ambient Gradients -->
+    <div class="bg-ambient"></div>
+    <div id="canvas3d"></div>
+
+    <!-- FIXED HEADER & NAVIGATION -->
+    <header class="main-header">
+        <div class="logo-area">
+            <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="25" cy="25" r="23" stroke="#4f46e5" stroke-width="3"/>
+                <path d="M16 28L25 15L34 28" stroke="#06b6d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 33H34" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="logo-text">Successful Academy<span class="logo-tag">PRO</span></span>
+        </div>
+        <nav class="main-nav">
+            <a href="#" class="active">Home</a>
+            <a href="#about">About</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn-secondary" onclick="openAuthModal('login')">Sign In</button>
+            <button class="btn-primary" onclick="openAuthModal('register')">Register</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <div class="hero-tagline">Shape Your Future</div>
+            <h1>Learn. Practice. Succeed.</h1>
+            <p>Access high-quality study notes, test your knowledge with timerless custom mock tests, and monitor your progress with graphical analytics. Join thousands of successful students today.</p>
+            <div class="hero-cta">
+                <button class="btn-primary" style="padding: 14px 28px; font-size: 1rem;" onclick="openAuthModal('register')">Get Started For Free</button>
+                <a href="#about" class="btn-secondary" style="padding: 14px 28px; font-size: 1rem; text-decoration: none; display: inline-block; text-align: center; line-height: 1.2;">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-graphics">
+            <!-- 3D Floating Geometry Card fallback/overlay -->
+            <div class="floating-geometric-card">
+                <div class="floating-inner-circle"></div>
+                <div class="floating-icon">🚀</div>
+                <div class="floating-card-title">Successful Academy</div>
+                <div class="floating-card-subtitle">Unlock Premium Learning Resources</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="section-header">
+            <h2>Our Premium Features</h2>
+            <p>Designed to provide students with the ultimate learning ecosystem, packing advanced features into a sleek interface.</p>
+        </div>
+        <div class="about-grid">
+            <!-- Card 1 -->
+            <div class="about-card">
+                <div class="about-icon">📚</div>
+                <h3>Curated Notes</h3>
+                <p>Explore comprehensive notes on various subjects. Toggle between free reference materials and unlock deep-dive premium notes designed by top educators.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="about-card">
+                <div class="about-icon">📝</div>
+                <h3>Timerless Mock Tests</h3>
+                <p>Zero stress, maximum learning. Practice mock exams at your own pace without ticking timers. Uploaded with multiple choice questions and instant performance reviews.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="about-card">
+                <div class="about-icon">📈</div>
+                <h3>Test Analytics</h3>
+                <p>Visualize your performance. Check your completion rate, average scores, and accuracy trends with beautiful interactive charts connected directly to your profile.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIXED FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:30px; height:30px;">
+                    <circle cx="25" cy="25" r="23" stroke="#4f46e5" stroke-width="3"/>
+                    <path d="M16 28L25 15L34 28" stroke="#06b6d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text" style="font-size:1rem;">Successful Academy</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Successful Academy Official. Built with Firebase and Vercel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- AUTHENTICATION MODAL (LOGIN & REGISTER) -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-container">
+            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+            
+            <!-- Login Form Box -->
+            <div id="loginFormBox">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to access your educational dashboard</p>
+                </div>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button class="form-submit-btn" onclick="login()">Sign In</button>
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" onclick="switchAuth('register')">Register Here</a>
+                </div>
+            </div>
+
+            <!-- Register Form Box -->
+            <div id="registerFormBox" style="display: none;">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Register as a student to start learning</p>
+                </div>
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="regMobile">Mobile Number</label>
+                    <input type="tel" id="regMobile" placeholder="Enter 10-digit mobile" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create password" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required>
+                </div>
+                <button class="form-submit-btn" onclick="register()">Create Account</button>
+                <div class="auth-switch">
+                    Already registered? <a href="#" onclick="switchAuth('login')">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Interactive Animation Script (Three.js) -->
+    <script>
+        let scene, camera, renderer, particleSystem;
+        let mouseX = 0, mouseY = 0;
+        let windowHalfX = window.innerWidth / 2;
+        let windowHalfY = window.innerHeight / 2;
+
+        function init3D() {
+            const container = document.getElementById('canvas3d');
+            
+            // Scene & Camera
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 1, 2000);
+            camera.position.z = 1000;
+
+            // Particles Geometry
+            const particleCount = 1200;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            const color1 = new THREE.Color('#4f46e5'); // Indigo
+            const color2 = new THREE.Color('#06b6d4'); // Cyan
+
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                // Sphere math or random distribution
+                const u = Math.random();
+                const v = Math.random();
+                const theta = u * 2.0 * Math.PI;
+                const phi = Math.acos(2.0 * v - 1.0);
+                const r = 250 + Math.random() * 250;
+
+                positions[i] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+                positions[i + 2] = r * Math.cos(phi);
+
+                // Blend colors based on position
+                const mixedColor = color1.clone().lerp(color2, Math.random());
+                colors[i] = mixedColor.r;
+                colors[i + 1] = mixedColor.g;
+                colors[i + 2] = mixedColor.b;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            // Particle Material
+            const material = new THREE.PointsMaterial({
+                size: 4,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+
+            // Point System
+            particleSystem = new THREE.Points(geometry, material);
+            scene.add(particleSystem);
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            // Listeners
+            document.addEventListener('mousemove', onDocumentMouseMove);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function onDocumentMouseMove(event) {
+            mouseX = event.clientX - windowHalfX;
+            mouseY = event.clientY - windowHalfY;
+        }
+
+        function onWindowResize() {
+            windowHalfX = window.innerWidth / 2;
+            windowHalfY = window.innerHeight / 2;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Smooth rotation based on mouse coordinates
+            particleSystem.rotation.y += 0.001;
+            particleSystem.rotation.x += 0.0005;
+
+            // Camera reacts to mouse
+            camera.position.x += (mouseX - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+
+        // Initialize only if Three.js loaded and device is not extra small
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof THREE !== 'undefined' && window.innerWidth > 600) {
+                init3D();
+                animate();
+            }
+        });
+
+        // Modal triggers
+        function openAuthModal(mode) {
+            const modal = document.getElementById('authModal');
+            modal.classList.add('show');
+            switchAuth(mode);
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.classList.remove('show');
+        }
+
+        function switchAuth(mode) {
+            const loginBox = document.getElementById('loginFormBox');
+            const registerBox = document.getElementById('registerFormBox');
+            if (mode === 'login') {
+                loginBox.style.display = 'block';
+                registerBox.style.display = 'none';
+            } else {
+                loginBox.style.display = 'none';
+                registerBox.style.display = 'block';
+            }
+        }
+    </script>
+
+    <!-- CORE SCRIPT IMPORT -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
